@@ -67,7 +67,7 @@
     // Sidebar Sidebar Sidebar Sidebar Sidebar Sidebar
 
     // 2. Create the sidebar
-    const sidebar = document.createElement("div");
+    /* const sidebar = document.createElement("div");
     sidebar.id = "sidebar";
     sidebar.style.position = "sticky";
     sidebar.style.top = "0px";             // 1. MUST have a top value to stick
@@ -102,9 +102,6 @@ sidebar.insertAdjacentHTML("afterbegin", `
         .side-pane {
             height: stretch;
         }
-        * {
-            text-align: right;
-        }
         </style>
     `);
 
@@ -123,6 +120,7 @@ sidebar.insertAdjacentHTML("afterbegin", `
             sidebar.querySelector(`#${targetId}`).style.display = "block";
         });
     });
+    */
 
     const navBar = document.querySelector("#navbar-supported-content > ul");
 
@@ -133,35 +131,14 @@ sidebar.insertAdjacentHTML("afterbegin", `
         navBar.append(randomChild);
     }
 
-function sixseven(node) {
-    if (node.nodeType === Node.TEXT_NODE) {
-        let text = node.nodeValue;
-
-        text = text.replace(/\b(f)(?!\bfricking\b)(\w*)/gi, (match, firstLetter, rest) => {
-            return firstLetter + "*".repeat(rest.length);
-        });
-
-        node.nodeValue = text
-
-    } else if (node.nodeType === Node.ELEMENT_NODE && node.nodeName !== 'SCRIPT' && node.nodeName !== 'STYLE') {
-        node.style.setProperty('background', getRandomColor(), 'important');
-
-        for (let child of node.childNodes) {
-            sixseven(child);
-        }
-    }
-}
-
-    sixseven(document.body)
+    navBar.insertAdjacentHTML("beforeEnd", `<li class="nav-item px-2">
+										<a class="nav-link" href="https://polytickles.lol">
+											<i class="fad fa-grin-squint-tears me-1"></i>
+											<span class="d-inline d-lg-none d-xl-inline">Tickles</span>
+										</a>
+									</li>`)
 
     const observer = new MutationObserver((mutations) => {
-        mutations.forEach((mutation) => {
-            if (mutation.type === "childList") {
-            mutation.addedNodes.forEach((node) => {
-                sixseven(node);
-            });
-        }});
-
         const ads = document.querySelectorAll("a[href^=\"/ads/\"] > img");
         ads.forEach((element) => {
             element.style.transform = "scale(2)";
@@ -176,7 +153,7 @@ function sixseven(node) {
     if (window.location.href.includes('forum')) {
         document.addEventListener('submit', function(event) {
         // Target the specific form by its ID
-        if (event.target && event.target.id === 'reply-form') {
+        if (event.target && (event.target.id === 'reply-form' || event.target.id === "create-form")) {
             const textarea = event.target.querySelector('textarea[name="content"]');
             
             if (textarea && !textarea.value.includes("Copyright 2026 ItsWempo Inc")) {
@@ -185,5 +162,16 @@ function sixseven(node) {
         }
     }, true);
     }
+
+    document.addEventListener('click', (event) => {
+        if (Math.floor(Math.random() * 100) === 0) {
+            window.location.href = "https://youtube.com/watch?v=dQw4w9WgXcQ";
+        }
+    });
+
+    document.body.insertAdjacentHTML("beforeend", `<style>
+    * {
+            text-align: right;
+        }</style>`)
 })();
 
