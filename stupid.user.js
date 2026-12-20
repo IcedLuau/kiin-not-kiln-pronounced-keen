@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         PoopToria 😂🤣
+// @name         Kiin v2
 // @namespace    https://docs.scriptcat.org/
 // @version      0.1.0
 // @description  try to take over the world!
@@ -67,7 +67,7 @@
     // Sidebar Sidebar Sidebar Sidebar Sidebar Sidebar
 
     // 2. Create the sidebar
-    /* const sidebar = document.createElement("div");
+    const sidebar = document.createElement("div");
     sidebar.id = "sidebar";
     sidebar.style.position = "sticky";
     sidebar.style.top = "0px";             // 1. MUST have a top value to stick
@@ -120,7 +120,6 @@ sidebar.insertAdjacentHTML("afterbegin", `
             sidebar.querySelector(`#${targetId}`).style.display = "block";
         });
     });
-    */
 
     const navBar = document.querySelector("#navbar-supported-content > ul");
 
@@ -173,5 +172,11 @@ sidebar.insertAdjacentHTML("afterbegin", `
     * {
             text-align: right;
         }</style>`)
+
+    const page = document.querySelector("#main-content > div:nth-child(4)");
+
+    if (document.location.href.includes("forum")) {
+        page.innerHTML = "<h1> No forum </h1>";
+    };
 })();
 
